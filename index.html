@@ -1,0 +1,988 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maya &amp; Daniel — A Garden Celebration · June 12, 2027</title>
+<meta name="description" content="Maya &amp; Daniel are getting married at Lindenwood Garden, Sonoma on June 12, 2027. Live countdown, order of the day, gallery, directions and RSVP — a free single-file mobile invitation template.">
+<meta property="og:title" content="Maya &amp; Daniel — A Garden Celebration · June 12, 2027">
+<meta property="og:description" content="Join us at Lindenwood Garden, Sonoma. Countdown, schedule, gallery, directions and RSVP in one mobile invitation page.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://big140730.github.io/mobile-invite-onepage-starter/assets/hero.webp">
+<meta name="theme-color" content="#f6f1e5">
+<!--
+  MAYA & DANIEL — a free, single-file mobile invitation (wedding, party or shop-opening).
+  Everything lives in this one HTML file (CSS + a tiny bit of JS inline). Built mobile-first at 390 px.
+
+  HOW TO USE (5 minutes):
+  1. Search this file for "EDIT:" — those are the only lines you need to change
+     (names, date, story, timeline, gallery, address, gifts, RSVP options).
+  2. Swap the photos in /assets with your own (same file names = zero code changes).
+  3. Publish free on GitHub Pages or app.netlify.com/drop (see README.md).
+
+  Looking for the café / bakery starter? https://github.com/big140730/local-shop-onepage-html-starter
+  Looking for the beauty shop starter?   https://github.com/big140730/beauty-shop-onepage-starter
+  Looking for the fitness studio starter? https://github.com/big140730/fitness-studio-onepage-starter
+  Want all four templates (Café · Studio · Academy · Mobile Invitation) driven by a config.json?
+  https://bigdreamer52.gumroad.com/l/local-shop-invite-html-kit
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Jost:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ivory:#f6f1e5;
+    --paper:#fffdf8;
+    --ink:#1f2a22;
+    --muted:#5f6b5e;
+    --forest:#234434;
+    --forest-dark:#162d22;
+    --sage:#dfe7d6;
+    --sage-deep:#b9c8ac;
+    --blush:#efd6c8;
+    --rose:#c57b64;
+    --rose-dark:#a35f4b;
+    --gold:#b99657;
+    --line:#e2dccb;
+    --shadow:0 28px 60px -30px rgba(22,45,34,.38);
+    --radius:24px;
+    --max:1120px;
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{animation:none!important;transition:none!important}
+  }
+  body{
+    margin:0;background:var(--ivory);color:var(--ink);
+    font-family:"Jost",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+    font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased;
+  }
+  img{max-width:100%;display:block}
+  a{color:inherit}
+  .wrap{width:min(100% - 40px,var(--max));margin-inline:auto}
+  @media (max-width:520px){.wrap{width:min(100% - 32px,var(--max))}}
+  .display{font-family:"Cormorant Garamond",Georgia,"Times New Roman",serif;font-weight:600;letter-spacing:-.012em}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:12px;
+    font-family:"Jost",sans-serif;font-size:11.5px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;
+    color:var(--rose-dark);
+  }
+  .eyebrow::before{content:"";width:26px;height:1.5px;background:var(--rose)}
+  .skip{position:absolute;left:-9999px;top:0;background:var(--ink);color:#fff;padding:10px 16px;border-radius:0 0 10px 0;z-index:100}
+  .skip:focus{left:0}
+  section[id]{scroll-margin-top:82px}
+
+  /* ---------- Header ---------- */
+  header.site{
+    position:sticky;top:0;z-index:50;
+    background:rgba(246,241,229,.9);
+    backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+    border-bottom:1px solid rgba(226,220,203,.9);
+  }
+  .nav{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:70px}
+  .brand{display:flex;align-items:center;gap:11px;line-height:1.05;text-decoration:none}
+  .brand .mark{
+    width:38px;height:38px;flex:0 0 38px;border-radius:50%;background:var(--forest);
+    display:grid;place-items:center;color:var(--blush);
+    font-family:"Cormorant Garamond",Georgia,serif;font-size:17px;font-weight:600;letter-spacing:.02em;
+  }
+  .brand-text{display:block;line-height:1.05}
+  .brand strong{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;font-size:23px;letter-spacing:.01em;display:block}
+  .brand .brand-sub{font-size:9.5px;font-weight:600;letter-spacing:.22em;color:var(--muted);text-transform:uppercase;margin-top:3px;display:block}
+  .nav-links{display:flex;align-items:center;gap:24px;list-style:none;margin:0;padding:0}
+  .nav-links a{font-size:13.5px;font-weight:500;color:#34443a;text-decoration:none}
+  .nav-links a:hover{color:var(--forest);text-decoration:underline;text-decoration-color:var(--rose);text-decoration-thickness:2px;text-underline-offset:5px}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    border-radius:999px;padding:12px 22px;font-family:inherit;font-size:13.5px;font-weight:600;letter-spacing:.02em;
+    text-decoration:none;border:1.5px solid transparent;cursor:pointer;
+    transition:background .2s ease,color .2s ease,border-color .2s ease,transform .2s ease;
+  }
+  .btn-primary{background:var(--forest);color:#fff}
+  .btn-primary:hover{background:var(--forest-dark)}
+  .btn-rose{background:var(--rose);color:#fff}
+  .btn-rose:hover{background:var(--rose-dark)}
+  .btn-ghost{background:transparent;color:var(--ink);border-color:#cfd3c2}
+  .btn-ghost:hover{border-color:var(--forest)}
+  .btn-light{background:var(--paper);color:var(--forest-dark)}
+  .btn-light:hover{background:#fff}
+  .btn-outline{background:transparent;color:#fff;border-color:rgba(255,255,255,.62)}
+  .btn-outline:hover{border-color:#fff;background:rgba(255,255,255,.1)}
+  .nav .btn{padding:9px 18px}
+  .nav-links a.btn-primary{color:#fff}
+  .nav-toggle{
+    display:none;background:none;border:1.5px solid #cdd3c2;border-radius:12px;
+    width:44px;height:44px;padding:0;align-items:center;justify-content:center;cursor:pointer;color:var(--ink);
+  }
+  .nav-toggle svg{width:20px;height:20px}
+  @media (max-width:900px){
+    .nav-links{
+      position:absolute;left:0;right:0;top:100%;
+      flex-direction:column;align-items:stretch;gap:0;
+      background:var(--ivory);border-bottom:1px solid var(--line);
+      padding:8px 20px 18px;display:none;
+    }
+    .nav-links.open{display:flex}
+    .nav-links li a{display:block;padding:12px 0;font-size:16px;border-bottom:1px solid rgba(226,220,203,.9)}
+    .nav-links .btn{margin-top:14px;text-align:center;border-bottom:0}
+    .nav-toggle{display:inline-flex}
+  }
+
+  /* ---------- Hero ---------- */
+  .hero{position:relative;min-height:min(86vh,720px);display:flex;align-items:center;overflow:hidden;background:var(--forest-dark)}
+  .hero-bg{position:absolute;inset:0;margin:0}
+  .hero-bg img{width:100%;height:100%;object-fit:cover;object-position:center 58%}
+  .hero-bg::after{
+    content:"";position:absolute;inset:0;
+    background:linear-gradient(180deg,rgba(16,30,22,.34) 0%,rgba(16,30,22,.36) 42%,rgba(16,30,22,.78) 100%);
+  }
+  .hero-inner{position:relative;z-index:1;text-align:center;color:#fdf9ef;padding:96px 0 128px}
+  .hero .eyebrow{color:#f6e2d8;justify-content:center}
+  .hero .eyebrow::before{background:var(--blush)}
+  .hero-kicker{font-size:11.5px;letter-spacing:.34em;text-transform:uppercase;font-weight:500;color:#f1dfd3;margin:18px 0 0}
+  .hero h1{font-size:clamp(56px,7.4vw,112px);line-height:.96;margin:10px 0 16px;letter-spacing:-.01em;font-weight:500;text-shadow:0 4px 30px rgba(10,20,14,.35)}
+  .hero h1 .amp{font-style:italic;color:var(--blush);font-weight:500;padding:0 .04em}
+  .hero-date{font-family:"Cormorant Garamond",Georgia,serif;font-size:clamp(21px,2.4vw,28px);font-style:italic;letter-spacing:.01em;margin:0 0 6px;color:#fffaf0}
+  .hero-place{font-size:13px;letter-spacing:.14em;text-transform:uppercase;font-weight:500;color:#e9ddcf;margin:0 0 30px}
+  .hero-cta{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+  .hero-scroll{
+    display:inline-flex;align-items:center;gap:8px;margin-top:26px;font-size:11px;letter-spacing:.22em;
+    text-transform:uppercase;color:#f0e4d6;text-decoration:none;opacity:.92;
+  }
+  .hero-scroll:hover{color:#fff}
+  @media (max-width:640px){
+    .hero{min-height:78vh}
+    .hero-inner{padding:72px 0 112px}
+    .hero-place{font-size:11px;letter-spacing:.1em}
+    .hero-scroll{display:none}
+  }
+
+  /* ---------- Countdown ---------- */
+  .countdown-band{position:relative;z-index:2;margin-top:-74px;padding:0 0 84px}
+  .countdown-card{
+    background:var(--paper);border:1px solid var(--line);border-radius:28px;
+    box-shadow:var(--shadow);padding:32px 34px 30px;
+    display:grid;grid-template-columns:1fr 1.25fr;gap:28px;align-items:center;
+  }
+  .countdown-head .eyebrow{margin-bottom:2px}
+  .countdown-head h2{font-size:clamp(28px,3.2vw,40px);line-height:1.05;margin:8px 0 8px;letter-spacing:-.02em}
+  .countdown-head h2 em{font-style:italic;color:var(--rose-dark)}
+  .countdown-head p{margin:0;color:var(--muted);font-size:14px}
+  .countdown{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+  .cd-unit{
+    background:var(--ivory);border:1px solid var(--line);border-radius:18px;
+    padding:16px 6px 12px;text-align:center;min-width:0;
+  }
+  .cd-num{
+    display:block;font-family:"Cormorant Garamond",Georgia,serif;font-size:clamp(34px,4.4vw,50px);
+    font-weight:600;line-height:1;letter-spacing:-.01em;color:var(--forest);
+    font-variant-numeric:tabular-nums;
+  }
+  .cd-label{display:block;margin-top:6px;font-size:10px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+  .countdown.is-today .cd-unit{background:var(--sage)}
+  @media (max-width:820px){
+    .countdown-band{margin-top:-56px;padding-bottom:64px}
+    .countdown-card{grid-template-columns:1fr;gap:18px;padding:24px 20px 22px;border-radius:24px}
+    .countdown-head{text-align:center}
+    .countdown-head .eyebrow{justify-content:center}
+  }
+  @media (max-width:420px){
+    .countdown{gap:7px}
+    .cd-unit{border-radius:14px;padding:13px 2px 10px}
+    .cd-label{font-size:9px;letter-spacing:.12em}
+  }
+
+  /* ---------- Sections ---------- */
+  section.block{padding:0 0 88px}
+  .sec-head{margin-bottom:32px;max-width:720px}
+  .sec-head.center{margin-inline:auto;text-align:center}
+  .sec-head.center .eyebrow{justify-content:center}
+  .sec-head h2{font-size:clamp(34px,4.4vw,54px);line-height:1.02;margin:12px 0 0;letter-spacing:-.02em}
+  .sec-head h2 em{font-style:italic;color:var(--rose-dark)}
+  .sec-head p{color:var(--muted);margin:12px 0 0;font-size:15.5px}
+
+  /* ---------- Story ---------- */
+  .story-grid{display:grid;grid-template-columns:.92fr 1.08fr;gap:56px;align-items:center}
+  .story-photo{
+    margin:0;border-radius:200px 200px 26px 26px;overflow:hidden;box-shadow:var(--shadow);
+    aspect-ratio:4/4.7;background:var(--sage);
+  }
+  .story-photo img{width:100%;height:100%;object-fit:cover;object-position:center 30%}
+  .story-text h2{font-size:clamp(32px,3.8vw,48px);line-height:1.04;margin:12px 0 18px;letter-spacing:-.02em}
+  .story-text h2 em{font-style:italic;color:var(--rose-dark)}
+  .story-text p{color:#3f4b42;font-size:15.5px;margin:0 0 14px;max-width:35em}
+  .story-facts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;list-style:none;margin:26px 0 0;padding:0}
+  .story-facts li{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:16px 14px}
+  .story-facts strong{display:block;font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;font-size:30px;line-height:1;color:var(--forest)}
+  .story-facts span{display:block;font-size:11px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-top:5px;line-height:1.4}
+  @media (max-width:860px){
+    .story-grid{grid-template-columns:1fr;gap:30px}
+    .story-photo{aspect-ratio:16/11;border-radius:180px 180px 24px 24px}
+  }
+  @media (max-width:420px){.story-facts{gap:8px}.story-facts li{padding:13px 10px}.story-facts strong{font-size:25px}}
+
+  /* ---------- Gallery ---------- */
+  .gallery-grid{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:232px;gap:14px}
+  .g-item{position:relative;margin:0;border-radius:22px;overflow:hidden;background:var(--sage)}
+  .g-item img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
+  .g-item:hover img{transform:scale(1.035)}
+  .g-item:first-child{grid-column:span 2;grid-row:span 2}
+  .g-item figcaption{
+    position:absolute;left:0;right:0;bottom:0;padding:34px 16px 13px;color:#fff;
+    font-size:12px;font-weight:500;letter-spacing:.06em;
+    background:linear-gradient(180deg,rgba(16,30,22,0),rgba(16,30,22,.68));
+  }
+  .g-item figcaption span{opacity:.86;font-weight:400;letter-spacing:.02em}
+  @media (max-width:900px){.gallery-grid{grid-template-columns:repeat(2,1fr);grid-auto-rows:190px}}
+  @media (max-width:560px){
+    .gallery-grid{grid-auto-rows:148px;gap:10px}
+    .g-item{border-radius:16px}
+    .g-item figcaption{padding:24px 10px 9px;font-size:10.5px;letter-spacing:.02em}
+  }
+
+  /* ---------- Timeline ---------- */
+  .timeline-wrap{background:var(--paper);border:1px solid var(--line);border-radius:28px;box-shadow:var(--shadow);padding:44px 40px 30px}
+  .timeline{list-style:none;margin:0 auto;padding:0;max-width:640px;position:relative}
+  .timeline::before{content:"";position:absolute;left:9px;top:10px;bottom:22px;width:1.5px;background:linear-gradient(180deg,var(--rose),var(--sage-deep))}
+  .timeline li{position:relative;padding:0 0 26px 42px}
+  .timeline li:last-child{padding-bottom:0}
+  .timeline li::before{
+    content:"";position:absolute;left:0;top:6px;width:20px;height:20px;border-radius:50%;
+    background:var(--paper);border:1.5px solid var(--rose);
+  }
+  .timeline li.highlight::before{background:var(--rose)}
+  .timeline time{font-size:11px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--rose-dark)}
+  .timeline h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;font-size:27px;line-height:1.15;margin:2px 0 2px;letter-spacing:-.01em}
+  .timeline p{margin:0;font-size:14px;color:var(--muted);max-width:34em}
+  @media (max-width:600px){.timeline-wrap{padding:28px 20px 22px;border-radius:24px}.timeline li{padding:0 0 22px 36px}.timeline h3{font-size:23px}}
+
+  /* ---------- Visit ---------- */
+  .visit-card{
+    display:grid;grid-template-columns:1.05fr .95fr;
+    background:var(--paper);border:1px solid var(--line);border-radius:28px;overflow:hidden;box-shadow:var(--shadow);
+  }
+  .visit-info{padding:44px 42px 40px}
+  .visit-info h2{font-size:clamp(32px,3.6vw,46px);line-height:1.02;margin:12px 0 20px;letter-spacing:-.02em}
+  .visit-info h2 em{font-style:italic;color:var(--rose-dark)}
+  .visit-address{font-family:"Cormorant Garamond",Georgia,serif;font-size:26px;line-height:1.25;margin:0 0 18px;color:var(--forest)}
+  .visit-address span{display:block;font-family:"Jost",sans-serif;font-size:14px;color:var(--muted);letter-spacing:.02em;margin-top:4px}
+  .visit-actions{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 8px}
+  .copy-msg{display:inline-block;font-size:12.5px;font-weight:600;color:var(--rose-dark);margin:0 0 16px;min-height:19px}
+  .copy-msg[hidden]{display:none}
+  .visit-info dl{display:grid;grid-template-columns:auto 1fr;gap:10px 18px;margin:14px 0 0;font-size:14.5px}
+  .visit-info dt{color:var(--muted);font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;padding-top:4px}
+  .visit-info dd{margin:0}
+  .visit-side{background:var(--forest);color:#f1f5ee;padding:36px 34px 34px;display:flex;flex-direction:column;gap:20px}
+  .visit-side h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;font-size:25px;margin:0 0 10px;letter-spacing:.005em}
+  .map-box{
+    position:relative;display:grid;place-items:center;text-align:center;gap:2px;
+    border:1.5px dashed rgba(241,245,238,.42);border-radius:18px;min-height:158px;padding:18px;
+    background-color:var(--forest-dark);
+    background-image:linear-gradient(rgba(241,245,238,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(241,245,238,.07) 1px,transparent 1px);
+    background-size:26px 26px;
+  }
+  .map-box svg{width:28px;height:28px;color:var(--blush);margin-bottom:4px}
+  .map-box strong{font-size:13px;font-weight:600;letter-spacing:.02em}
+  .map-box span{font-size:11.5px;color:#a9c0ae;line-height:1.5}
+  .good-to-know{list-style:none;margin:0;padding:0;font-size:14px}
+  .good-to-know li{padding:10px 0;border-top:1px solid rgba(241,245,238,.14);line-height:1.5}
+  .good-to-know li:first-child{border-top:0;padding-top:0}
+  .good-to-know strong{display:block;font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--blush);margin-bottom:1px}
+  .good-to-know span{color:#d8e4d9}
+  @media (max-width:860px){
+    .visit-card{grid-template-columns:1fr}
+    .visit-info,.visit-side{padding:30px 24px}
+  }
+
+  /* ---------- Gifts ---------- */
+  .gift-card{
+    max-width:780px;margin:0 auto;background:var(--paper);border:1px solid var(--line);border-radius:28px;
+    box-shadow:var(--shadow);padding:42px 40px 36px;text-align:center;
+  }
+  .gift-card h2{font-size:clamp(30px,3.6vw,44px);line-height:1.03;margin:10px 0 12px;letter-spacing:-.02em}
+  .gift-card h2 em{font-style:italic;color:var(--rose-dark)}
+  .gift-card > p{color:var(--muted);font-size:15px;margin:0 auto 22px;max-width:38em}
+  .gift-toggle{border:1.5px solid var(--forest);background:transparent;color:var(--forest);border-radius:999px;padding:11px 24px;font-family:inherit;font-size:13.5px;font-weight:600;cursor:pointer}
+  .gift-toggle:hover{background:var(--forest);color:#fff}
+  .gift-panel{margin-top:24px;text-align:left}
+  .gift-panel[hidden]{display:none}
+  .gift-lead{font-size:14px;color:var(--muted);margin:0 0 14px;text-align:center}
+  .gift-row{
+    display:flex;align-items:center;justify-content:space-between;gap:14px;
+    background:var(--ivory);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin-bottom:10px;
+  }
+  .gift-row .gift-label{display:block;font-size:10.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--rose-dark);margin-bottom:2px}
+  .gift-row strong{display:block;font-size:15.5px;font-weight:600;overflow-wrap:anywhere}
+  .gift-row small{display:block;font-size:12.5px;color:var(--muted);margin-top:2px}
+  .copy-btn{
+    flex:0 0 auto;border:1.5px solid #cfd3c2;background:#fff;color:var(--ink);border-radius:999px;
+    padding:8px 16px;font-family:inherit;font-size:12.5px;font-weight:600;cursor:pointer;white-space:nowrap;
+    transition:background .2s,border-color .2s,color .2s;
+  }
+  .copy-btn:hover{border-color:var(--forest)}
+  .copy-btn.copied{background:var(--forest);border-color:var(--forest);color:#fff}
+  .gift-note{font-size:12.5px;color:var(--muted);margin:14px 0 0;text-align:center}
+  @media (max-width:560px){
+    .gift-card{padding:30px 20px 26px;border-radius:24px}
+    .gift-row{flex-direction:column;align-items:flex-start;gap:10px}
+  }
+
+  /* ---------- RSVP ---------- */
+  .rsvp-card{
+    display:grid;grid-template-columns:.9fr 1.1fr;gap:0;
+    background:var(--forest-dark);color:#f1f5ee;border-radius:28px;overflow:hidden;box-shadow:var(--shadow);
+  }
+  .rsvp-intro{padding:44px 40px 40px}
+  .rsvp-intro .eyebrow{color:var(--blush)}
+  .rsvp-intro .eyebrow::before{background:var(--blush)}
+  .rsvp-intro h2{font-size:clamp(34px,3.8vw,48px);line-height:1.02;margin:12px 0 14px;letter-spacing:-.02em}
+  .rsvp-intro h2 em{font-style:italic;color:var(--blush)}
+  .rsvp-intro p{color:#c3d2c6;font-size:15px;margin:0 0 20px}
+  .rsvp-points{list-style:none;margin:0 0 24px;padding:0;font-size:14px;color:#dce7dd}
+  .rsvp-points li{display:flex;gap:10px;padding:7px 0;border-bottom:1px solid rgba(241,245,238,.12)}
+  .rsvp-points li::before{content:"→";color:var(--blush);font-size:12px;line-height:1.9}
+  .rsvp-intro a.btn-light{margin-top:2px}
+  .rsvp-form{background:var(--paper);color:var(--ink);padding:36px 36px 30px}
+  .field-row{margin:0 0 16px}
+  .field-row.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .rsvp-form label,.rsvp-form legend{display:block;font-size:13px;font-weight:600;color:#3d4c43;margin:0 0 5px}
+  .rsvp-form label span,.rsvp-form legend span{font-weight:400;color:var(--muted)}
+  .rsvp-form input[type="text"],.rsvp-form input[type="email"],.rsvp-form select,.rsvp-form textarea{
+    width:100%;font-family:inherit;font-size:15px;color:var(--ink);
+    background:#fff;border:1px solid #cfd5c6;border-radius:11px;padding:11px 12px;min-height:46px;
+  }
+  .rsvp-form textarea{resize:vertical;min-height:82px;line-height:1.55}
+  .rsvp-form input:focus,.rsvp-form select:focus,.rsvp-form textarea:focus{outline:2px solid var(--forest);outline-offset:1px;border-color:var(--forest)}
+  .rsvp-form input[aria-invalid="true"],.rsvp-form select[aria-invalid="true"]{border-color:var(--rose-dark);background:#fff7f3}
+  fieldset.attend-set{border:0;padding:0;margin:0 0 16px;min-width:0}
+  .radio-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .radio-card{
+    position:relative;display:flex;align-items:center;gap:10px;border:1.5px solid #cfd5c6;border-radius:12px;
+    padding:11px 13px;cursor:pointer;background:#fff;font-size:14px;font-weight:600;color:var(--ink);margin:0;
+    transition:border-color .2s,background .2s;
+  }
+  .radio-card input{width:18px;height:18px;accent-color:var(--forest);flex:0 0 18px;margin:0;min-height:0;padding:0}
+  .radio-card:has(input:checked){border-color:var(--forest);background:var(--sage)}
+  .radio-card:has(input[aria-invalid="true"]){border-color:var(--rose-dark)}
+  .radio-card small{display:block;font-weight:400;font-size:11.5px;color:var(--muted);line-height:1.35}
+  .btn-wide{width:100%;min-height:48px;font-size:15px}
+  .form-note{font-size:12px;color:var(--muted);margin:10px 0 0;line-height:1.5}
+  .form-error{margin:0 0 14px;background:#fdf1ec;border:1px solid #efc4b6;border-radius:12px;padding:12px 14px;font-size:13.5px;color:#8f3a20;font-weight:500}
+  .form-success{margin-top:14px;background:#f1f7ea;border:1px solid #c2dab2;border-radius:13px;padding:14px 16px}
+  .form-success strong{display:block;font-family:"Cormorant Garamond",Georgia,serif;font-size:26px;font-weight:600;color:#244a23;line-height:1.15}
+  .form-success p{margin:4px 0 0;font-size:13.5px;color:#3e6038;line-height:1.55}
+  @media (max-width:880px){
+    .rsvp-card{grid-template-columns:1fr}
+    .rsvp-intro,.rsvp-form{padding:30px 24px}
+  }
+  @media (max-width:520px){.field-row.two,.radio-row{grid-template-columns:1fr}}
+
+  /* ---------- Free vs $19 kit ---------- */
+  .kit-band{padding:0 0 76px}
+  .kit-grid{display:grid;grid-template-columns:1fr 1.05fr;gap:18px;align-items:stretch}
+  .kit-col{background:var(--paper);border:1px solid var(--line);border-radius:26px;padding:32px 30px 30px;display:flex;flex-direction:column}
+  .kit-col h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;font-size:30px;line-height:1.1;margin:8px 0 6px}
+  .kit-col .kit-price{font-family:"Cormorant Garamond",Georgia,serif;font-size:40px;font-weight:600;line-height:1;color:var(--forest);margin:0 0 12px}
+  .kit-col .kit-price small{font-family:"Jost",sans-serif;font-size:12px;font-weight:500;color:var(--muted);letter-spacing:.02em}
+  .kit-col ul{list-style:none;margin:0 0 20px;padding:0;font-size:14px}
+  .kit-col li{padding:8px 0 8px 26px;position:relative;border-bottom:1px solid var(--line)}
+  .kit-col li:last-child{border-bottom:0}
+  .kit-col li::before{content:"✓";position:absolute;left:0;top:8px;color:var(--forest);font-weight:700;font-size:13px}
+  .kit-col li.no{color:#8a9389}
+  .kit-col li.no::before{content:"—";color:#a8b0a2}
+  .kit-col .btn{margin-top:auto;align-self:flex-start}
+  .kit-col.feature{background:var(--forest-dark);color:#f2f6ef;border-color:var(--forest-dark)}
+  .kit-col.feature .kit-price{color:var(--blush)}
+  .kit-col.feature .kit-price small{color:#b9cbbd}
+  .kit-col.feature li{border-bottom-color:rgba(242,246,239,.14)}
+  .kit-col.feature li::before{color:var(--blush)}
+  .kit-col.feature .flag{display:inline-block;font-size:10px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;background:var(--rose);color:#fff;border-radius:999px;padding:4px 11px;margin-bottom:8px;align-self:flex-start}
+  .more-starters{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin-top:20px;font-size:13.5px;color:var(--muted)}
+  .more-starters strong{font-weight:600;color:var(--ink);font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+  .more-starters a{color:var(--forest);font-weight:500;text-decoration:none;border-bottom:1px solid rgba(35,68,52,.3)}
+  .more-starters a:hover{border-bottom-color:var(--forest)}
+  @media (max-width:820px){.kit-grid{grid-template-columns:1fr}}
+
+  /* ---------- Footer ---------- */
+  footer.site{border-top:1px solid var(--line);padding:28px 0 38px;font-size:13px;color:var(--muted)}
+  .foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px}
+  .foot a{color:var(--muted)}
+  .foot .upgrade{color:var(--forest);font-weight:700;text-decoration:none;border-bottom:1px solid rgba(35,68,52,.35)}
+  .foot .upgrade:hover{border-bottom-color:var(--forest)}
+  .foot-links{display:flex;flex-wrap:wrap;gap:4px 14px}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- ============ HEADER (EDIT: couple names & dates) ============ -->
+<header class="site">
+  <div class="wrap nav">
+    <a class="brand" href="#top" aria-label="Maya &amp; Daniel — back to top">
+      <span class="mark" aria-hidden="true">M&amp;D</span>
+      <span class="brand-text">
+        <strong>Maya &amp; Daniel</strong>
+        <span class="brand-sub">June 12, 2027 · Sonoma</span>
+      </span>
+    </a>
+    <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="#story">Our story</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#schedule">The day</a></li>
+      <li><a href="#visit">Getting there</a></li>
+      <li><a href="#gifts">Gifts</a></li>
+      <li><a class="btn btn-primary" href="#rsvp">RSVP</a></li>
+    </ul>
+  </div>
+</header>
+
+<main id="main">
+  <!-- ============ HERO (EDIT: names, kicker, date, place) ============ -->
+  <section class="hero" id="top">
+    <figure class="hero-bg">
+      <img src="assets/hero.webp" width="1344" height="756" alt="Garden wedding ceremony setup: a wooden arch with eucalyptus and blush roses on a lawn under an old oak tree at sunset" fetchpriority="high">
+    </figure>
+    <div class="wrap hero-inner">
+      <span class="eyebrow">Together with our families</span>
+      <p class="hero-kicker">A garden celebration</p>
+      <h1 class="display">Maya <span class="amp">&amp;</span> Daniel</h1>
+      <p class="hero-date">Saturday, June 12, 2027 · 4:00 PM</p>
+      <p class="hero-place">Lindenwood Garden · Sonoma, California</p>
+      <div class="hero-cta">
+        <a class="btn btn-light" href="#rsvp">RSVP by May 1</a>
+        <a class="btn btn-outline" href="#schedule">Order of the day</a>
+      </div>
+      <a class="hero-scroll" href="#story" aria-label="Scroll to our story">Scroll to open our invitation ↓</a>
+    </div>
+  </section>
+
+  <!-- ============ LIVE COUNTDOWN (EDIT: change data-wedding-date — ISO 8601 with timezone) ============ -->
+  <section class="countdown-band" aria-labelledby="countdown-title">
+    <div class="wrap">
+      <div class="countdown-card">
+        <div class="countdown-head">
+          <span class="eyebrow">Save the date</span>
+          <h2 class="display" id="countdown-title">Counting down to <em>the day</em></h2>
+          <p id="countdown-note">We can't wait to celebrate with you at Lindenwood Garden.</p>
+        </div>
+        <div class="countdown" id="countdown" data-wedding-date="2027-06-12T16:00:00-07:00" role="timer" aria-label="Countdown to the wedding on June 12, 2027">
+          <div class="cd-unit"><span class="cd-num" id="cd-days">—</span><span class="cd-label">Days</span></div>
+          <div class="cd-unit"><span class="cd-num" id="cd-hours">—</span><span class="cd-label">Hours</span></div>
+          <div class="cd-unit"><span class="cd-num" id="cd-minutes">—</span><span class="cd-label">Minutes</span></div>
+          <div class="cd-unit"><span class="cd-num" id="cd-seconds">—</span><span class="cd-label">Seconds</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ OUR STORY (EDIT: story text & three facts) ============ -->
+  <section class="block" id="story">
+    <div class="wrap story-grid">
+      <figure class="story-photo">
+        <img src="assets/gallery1.webp" width="864" height="1152" alt="A couple seen from behind walking hand in hand down a flower-lined garden path at golden hour" loading="lazy">
+      </figure>
+      <div class="story-text">
+        <span class="eyebrow">Our story</span>
+        <h2 class="display">From a shared table to <em>a garden vow</em></h2>
+        <p>It started with a borrowed chair at a friend's dinner in Portland in the autumn of 2019. Maya brought a lemon tart; Daniel brought a very serious opinion about the playlist. Six years, three cities and one extremely spoiled dog later, we're making it official.</p>
+        <p>We chose Lindenwood Garden because it reminds us of every long Sunday we've spent under old trees with the people we love. Come for the vows, stay for the golden hour, the long tables and the dancing under the string lights.</p>
+        <ul class="story-facts">
+          <li><strong>2019</strong><span>Met in Portland</span></li>
+          <li><strong>2024</strong><span>Proposed in Sonoma</span></li>
+          <li><strong>2027</strong><span>The big day</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PHOTO GALLERY (EDIT: captions; swap files in /assets with same names) ============ -->
+  <section class="block" id="gallery">
+    <div class="wrap">
+      <div class="sec-head center">
+        <span class="eyebrow">Photo gallery</span>
+        <h2 class="display">A glimpse of <em>the garden</em></h2>
+        <p>Five favourite moments from our test runs in Sonoma — the arch, the long tables, the flowers and the light.</p>
+      </div>
+      <div class="gallery-grid">
+        <figure class="g-item">
+          <img src="assets/gallery1.webp" width="864" height="1152" alt="Couple walking hand in hand along a garden path between wildflowers" loading="lazy">
+          <figcaption>The path to the garden <span>· golden hour</span></figcaption>
+        </figure>
+        <figure class="g-item">
+          <img src="assets/gallery2.webp" width="864" height="1152" alt="Garden reception table with sage linen, candles, peach roses and eucalyptus" loading="lazy">
+          <figcaption>Long tables <span>· sage &amp; candles</span></figcaption>
+        </figure>
+        <figure class="g-item">
+          <img src="assets/gallery3.webp" width="864" height="1152" alt="Bouquet of peach garden roses, cream ranunculus and eucalyptus on ivory linen" loading="lazy">
+          <figcaption>The bouquet <span>· peach &amp; cream</span></figcaption>
+        </figure>
+        <figure class="g-item">
+          <img src="assets/gallery4.webp" width="864" height="1152" alt="Evening garden reception with warm string lights over long dinner tables" loading="lazy">
+          <figcaption>Under the string lights <span>· after dusk</span></figcaption>
+        </figure>
+        <figure class="g-item">
+          <img src="assets/gallery5.webp" width="864" height="1152" alt="Two-tier wedding cake with fresh peach roses and a champagne toast" loading="lazy">
+          <figcaption>Something sweet <span>· cake &amp; toast</span></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ORDER OF THE DAY (EDIT: times, titles, descriptions) ============ -->
+  <section class="block" id="schedule">
+    <div class="wrap">
+      <div class="sec-head center">
+        <span class="eyebrow">Order of the day</span>
+        <h2 class="display">Saturday, <em>June 12, 2027</em></h2>
+        <p>One afternoon and evening in the garden. Ceremony at 4:00 sharp — arrive from 3:30 and grab a welcome drink.</p>
+      </div>
+      <div class="timeline-wrap">
+        <ol class="timeline" id="timeline">
+          <li>
+            <time datetime="2027-06-12T15:30">3:30 PM</time>
+            <h3>Guests arrive</h3>
+            <p>Welcome drinks on the lawn at the garden gate. Take a seat, find your name card and enjoy the shade.</p>
+          </li>
+          <li class="highlight">
+            <time datetime="2027-06-12T16:00">4:00 PM</time>
+            <h3>The ceremony</h3>
+            <p>Under the old oak by the garden arch. Please be seated by 3:55 PM — the walk down the aisle starts promptly.</p>
+          </li>
+          <li>
+            <time datetime="2027-06-12T17:00">5:00 PM</time>
+            <h3>Cocktail hour</h3>
+            <p>Canapés, garden games and a live acoustic duo on the terrace.</p>
+          </li>
+          <li>
+            <time datetime="2027-06-12T18:30">6:30 PM</time>
+            <h3>Dinner &amp; toasts</h3>
+            <p>Long tables in the marquee — family-style plates and a few short speeches.</p>
+          </li>
+          <li>
+            <time datetime="2027-06-12T20:00">8:00 PM</time>
+            <h3>First dance &amp; cake</h3>
+            <p>Then the floor is open — dancing under the string lights.</p>
+          </li>
+          <li>
+            <time datetime="2027-06-12T22:30">10:30 PM</time>
+            <h3>Send-off</h3>
+            <p>Sparklers on the lawn (weather permitting) and a shuttle back to town.</p>
+          </li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ GETTING THERE (EDIT: address, directions, map embed) ============ -->
+  <section class="block" id="visit">
+    <div class="wrap">
+      <div class="visit-card">
+        <div class="visit-info">
+          <span class="eyebrow">Getting there</span>
+          <h2 class="display">Find your way to <em>Lindenwood Garden</em></h2>
+          <p class="visit-address">Lindenwood Garden<span>28 Alder Grove Lane, Sonoma, CA 95476</span></p>
+          <div class="visit-actions">
+            <button class="btn btn-primary" type="button" id="copyAddress" data-copy="Lindenwood Garden, 28 Alder Grove Lane, Sonoma, CA 95476">Copy address</button>
+            <a class="btn btn-ghost" href="https://www.google.com/maps/search/?api=1&amp;query=Lindenwood+Garden+28+Alder+Grove+Lane+Sonoma+CA+95476" target="_blank" rel="noopener">Open in Google Maps</a>
+          </div>
+          <span class="copy-msg" id="copyAddressMsg" aria-live="polite" hidden></span>
+          <dl>
+            <dt>Parking</dt>
+            <dd>Free on-site lot at the Alder Grove entrance, plus overflow parking in the orchard. Carpooling is encouraged.</dd>
+            <dt>Shuttle</dt>
+            <dd>A free shuttle runs from downtown Sonoma (Sonoma Plaza) at 3:00 PM and returns at 10:30 PM and 11:15 PM.</dd>
+            <dt>Dress</dt>
+            <dd>Garden formal. The ceremony is on grass — flat shoes, wedges and block heels are your friends.</dd>
+          </dl>
+        </div>
+        <div class="visit-side">
+          <!-- EDIT: replace this map placeholder with your Google Maps embed iframe (see README → Map) -->
+          <div class="map-box" role="img" aria-label="Map placeholder — paste your Google Maps embed here">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-4.5-7-10a7 7 0 0 1 14 0c0 5.5-7 10-7 10z"/><circle cx="12" cy="11" r="2.5"/></svg>
+            <strong>Map placeholder</strong>
+            <span>Paste your Google Maps embed here<br>(README → “Map”)</span>
+          </div>
+          <div>
+            <h3>Good to know</h3>
+            <ul class="good-to-know">
+              <li><strong>All outdoors</strong><span>The ceremony is on the lawn and dinner is under a marquee — a light layer is a good idea after sunset.</span></li>
+              <li><strong>Little guests welcome</strong><span>Kids' plates are on the RSVP form. Ask us about a high chair.</span></li>
+              <li><strong>Questions?</strong><span>Email <a href="mailto:mayaanddaniel@example.com" style="color:#f3dfd3">mayaanddaniel@example.com</a> — we answer within a day.</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ GIFTS (EDIT: toggle text, account details; all names are fictional) ============ -->
+  <section class="block" id="gifts">
+    <div class="wrap">
+      <div class="gift-card">
+        <span class="eyebrow">With gratitude</span>
+        <h2 class="display">Your presence is <em>the best gift</em></h2>
+        <p>Truly — having you in the garden is all we want. If you'd still like to mark the day, here are two easy ways to send a little love toward our honeymoon fund.</p>
+        <button class="gift-toggle" type="button" id="giftToggle" aria-expanded="false" aria-controls="giftPanel">Show gift details</button>
+        <div class="gift-panel" id="giftPanel" hidden>
+          <p class="gift-lead">The details — tap copy, and thank you from both of us.</p>
+          <div class="gift-row">
+            <div>
+              <span class="gift-label">Zelle / online transfer</span>
+              <strong>mayaanddaniel@example.com</strong>
+              <small>Please add your name in the note so we can thank you properly.</small>
+            </div>
+            <button class="copy-btn" type="button" id="copyGift1" data-copy="mayaanddaniel@example.com">Copy</button>
+          </div>
+          <div class="gift-row">
+            <div>
+              <span class="gift-label">Bank transfer</span>
+              <strong>Harbor Community Bank · Account 0001234567</strong>
+              <small>Routing 000000000 · Maya &amp; Daniel Wedding Fund</small>
+            </div>
+            <button class="copy-btn" type="button" id="copyGift2" data-copy="Harbor Community Bank · Account 0001234567">Copy</button>
+          </div>
+          <p class="gift-note">There will also be a card box on the welcome table. Sample details — replace them with your own before publishing.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ RSVP FORM (EDIT: connect to your form service — see README) ============ -->
+  <section class="block" id="rsvp">
+    <div class="wrap">
+      <div class="rsvp-card">
+        <div class="rsvp-intro">
+          <span class="eyebrow">RSVP</span>
+          <h2 class="display">Will you <em>join us?</em></h2>
+          <p>Kindly reply by May 1, 2027 so we can save your seat at the long table and plan the menu.</p>
+          <ul class="rsvp-points">
+            <li>One reply per household, please</li>
+            <li>Ceremony at 4:00 PM · arrive from 3:30 PM</li>
+            <li>Questions? mayaanddaniel@example.com</li>
+          </ul>
+          <a class="btn btn-light" href="mailto:mayaanddaniel@example.com">Email the couple</a>
+        </div>
+        <form class="rsvp-form" id="rsvpForm" action="#" method="post" novalidate>
+          <div class="form-error" id="rsvpError" role="alert" hidden></div>
+          <div class="field-row">
+            <label for="rsvpName">Full name</label>
+            <input id="rsvpName" name="name" type="text" autocomplete="name" required placeholder="Alex Morgan">
+          </div>
+          <div class="field-row">
+            <label for="rsvpEmail">Email</label>
+            <input id="rsvpEmail" name="email" type="email" autocomplete="email" required placeholder="alex@example.com">
+          </div>
+          <fieldset class="attend-set">
+            <legend>Will you be joining us?</legend>
+            <div class="radio-row">
+              <label class="radio-card" for="rsvpYes">
+                <input id="rsvpYes" name="attending" type="radio" value="yes">
+                <span>Joyfully accepts<small>Can't wait!</small></span>
+              </label>
+              <label class="radio-card" for="rsvpNo">
+                <input id="rsvpNo" name="attending" type="radio" value="no">
+                <span>Sadly declines<small>We'll miss you</small></span>
+              </label>
+            </div>
+          </fieldset>
+          <div id="rsvpExtra">
+            <div class="field-row two">
+              <div>
+                <label for="rsvpGuests">People in your party <span>(incl. you)</span></label>
+                <select id="rsvpGuests" name="guests">
+                  <option value="" selected disabled>Choose number</option>
+                  <option value="1">1 — just me</option>
+                  <option value="2">2</option>
+                  <option value="3">3</option>
+                  <option value="4">4</option>
+                </select>
+              </div>
+              <div>
+                <label for="rsvpMeal">Menu preference</label>
+                <select id="rsvpMeal" name="meal">
+                  <option value="" selected disabled>Choose a plate</option>
+                  <option value="Garden chicken">Garden chicken</option>
+                  <option value="Herb-roasted vegetables (v)">Herb-roasted vegetables (v)</option>
+                  <option value="Vegan plate">Vegan plate</option>
+                  <option value="Kids' plate">Kids' plate</option>
+                </select>
+              </div>
+            </div>
+            <div class="field-row">
+              <label for="rsvpNote">A song request or note <span>(optional)</span></label>
+              <textarea id="rsvpNote" name="note" rows="3" placeholder="A song that will get you on the dance floor, allergies, anything we should know…"></textarea>
+            </div>
+          </div>
+          <button class="btn btn-primary btn-wide" type="submit">Send my RSVP</button>
+          <p class="form-note">Demo form — this page doesn't send anywhere yet. See the README to connect it to Formspree, Netlify Forms or your own form service.</p>
+          <div class="form-success" id="rsvpSuccess" hidden role="status">
+            <strong id="rsvpOkName">Thank you!</strong>
+            <p id="rsvpOkText"></p>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ============ FREE vs $19 4-in-1 KIT (footer comparison) ============ -->
+<section class="kit-band" id="kit" aria-labelledby="kit-title">
+  <div class="wrap">
+    <div class="sec-head center">
+      <span class="eyebrow">Free starter · $0</span>
+      <h2 class="display" id="kit-title">Use this page free — or get <em>all four templates</em></h2>
+      <p>This single-file invitation is free and complete on its own. The $19 kit adds three more templates and a config.json workflow for client work.</p>
+    </div>
+    <div class="kit-grid">
+      <div class="kit-col">
+        <span class="eyebrow">This page</span>
+        <h3 class="display">Mobile Invitation starter</h3>
+        <p class="kit-price">$0 <small>free forever · no sign-up</small></p>
+        <ul>
+          <li>One HTML file — CSS &amp; vanilla JS inline, no build step</li>
+          <li>Live D-day countdown with a “Today is the day!” state</li>
+          <li>Order-of-the-day timeline &amp; 5-photo gallery</li>
+          <li>Address copy button, Google Maps link, map placeholder</li>
+          <li>Gift / bank details toggle with one-tap copy</li>
+          <li>RSVP form with JavaScript validation &amp; success card</li>
+          <li>Responsive at 390 / 768 / 1440 px · free GitHub Pages hosting</li>
+        </ul>
+        <a class="btn btn-ghost" href="https://github.com/big140730/mobile-invite-onepage-starter" target="_blank" rel="noopener">Get the free starter on GitHub</a>
+      </div>
+      <div class="kit-col feature">
+        <span class="flag">4-in-1 kit · $19 one-time</span>
+        <h3 class="display">Café · Studio · Academy · Invitation</h3>
+        <p class="kit-price">$19 <small>instant download · unlimited client projects</small></p>
+        <ul>
+          <li>Four templates: Café/Bakery · Studio · Academy · Mobile Invitation (+ event preset)</li>
+          <li>Edit everything from one <code>config.json</code> — no HTML</li>
+          <li>Envelope cover, live countdown, <code>.ics</code> “add to calendar”, RSVP, registry</li>
+          <li>Service tabs, “Open now” badge, reviews, FAQ, photo lightbox, sticky mobile call bar</li>
+          <li>JSON-LD structured data for search results</li>
+          <li>Written guides: <code>GUIDE.md</code> (EN) · <code>GUIDE_KO.md</code> (한국어) · quick-start PDF</li>
+        </ul>
+        <a class="btn btn-rose" href="https://bigdreamer52.gumroad.com/l/local-shop-invite-html-kit" target="_blank" rel="noopener">Get the 4-in-1 kit — $19</a>
+      </div>
+    </div>
+    <div class="more-starters">
+      <strong>More free starters</strong>
+      <a href="https://github.com/big140730/local-shop-onepage-html-starter" target="_blank" rel="noopener">Café &amp; bakery (GitHub)</a>
+      <a href="https://big140730.github.io/local-shop-onepage-html-starter/" target="_blank" rel="noopener">Café live demo</a>
+      <a href="https://github.com/big140730/beauty-shop-onepage-starter" target="_blank" rel="noopener">Beauty shop (GitHub)</a>
+      <a href="https://big140730.github.io/beauty-shop-onepage-starter/" target="_blank" rel="noopener">Beauty live demo</a>
+      <a href="https://github.com/big140730/fitness-studio-onepage-starter" target="_blank" rel="noopener">Fitness studio (GitHub)</a>
+      <a href="https://big140730.github.io/fitness-studio-onepage-starter/" target="_blank" rel="noopener">Fitness live demo</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer class="site">
+  <div class="wrap foot">
+    <span>© <span id="year">2026</span> Maya &amp; Daniel — sample invitation content. Replace with your own day.</span>
+    <span class="foot-links">
+      <a class="upgrade" href="https://bigdreamer52.gumroad.com/l/local-shop-invite-html-kit" target="_blank" rel="noopener">Free starter from Hanjang Studio — get the 4-in-1 kit ($19)</a>
+      <a href="https://github.com/big140730/local-shop-onepage-html-starter" target="_blank" rel="noopener">Café &amp; bakery starter</a>
+      <a href="https://big140730.github.io/local-shop-onepage-html-starter/" target="_blank" rel="noopener">Café live demo</a>
+      <a href="https://github.com/big140730/beauty-shop-onepage-starter" target="_blank" rel="noopener">Beauty shop starter</a>
+      <a href="https://big140730.github.io/beauty-shop-onepage-starter/" target="_blank" rel="noopener">Beauty live demo</a>
+      <a href="https://github.com/big140730/fitness-studio-onepage-starter" target="_blank" rel="noopener">Fitness studio starter</a>
+      <a href="https://big140730.github.io/fitness-studio-onepage-starter/" target="_blank" rel="noopener">Fitness live demo</a>
+    </span>
+  </div>
+</footer>
+
+<script>
+  // Mobile menu toggle
+  (function(){
+    var btn = document.querySelector('.nav-toggle');
+    var links = document.getElementById('nav-links');
+    if(!btn || !links) return;
+    btn.addEventListener('click', function(){
+      var open = links.classList.toggle('open');
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    });
+    links.addEventListener('click', function(e){
+      if(e.target.tagName === 'A' && links.classList.contains('open')){
+        links.classList.remove('open');
+        btn.setAttribute('aria-expanded','false');
+        btn.setAttribute('aria-label','Open menu');
+      }
+    });
+  })();
+
+  // Footer year
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // Live D-day countdown — change data-wedding-date on #countdown to set your date (ISO 8601 with timezone)
+  (function(){
+    var el = document.getElementById('countdown');
+    if(!el) return;
+    var target = new Date(el.getAttribute('data-wedding-date')).getTime();
+    var note = document.getElementById('countdown-note');
+    var daysEl = document.getElementById('cd-days');
+    var hoursEl = document.getElementById('cd-hours');
+    var minsEl = document.getElementById('cd-minutes');
+    var secsEl = document.getElementById('cd-seconds');
+    var timer = null;
+    function pad(n){ return String(n).padStart(2,'0'); }
+    function tick(){
+      if(isNaN(target)) return;
+      var diff = target - Date.now();
+      if(diff <= 0){
+        daysEl.textContent = '00';
+        hoursEl.textContent = '00';
+        minsEl.textContent = '00';
+        secsEl.textContent = '00';
+        el.classList.add('is-today');
+        if(note) note.textContent = "Today is the day! We can't wait to see you at Lindenwood Garden.";
+        if(timer){ clearInterval(timer); timer = null; }
+        return;
+      }
+      var s = Math.floor(diff / 1000);
+      daysEl.textContent = String(Math.floor(s / 86400));
+      hoursEl.textContent = pad(Math.floor((s % 86400) / 3600));
+      minsEl.textContent = pad(Math.floor((s % 3600) / 60));
+      secsEl.textContent = pad(s % 60);
+    }
+    tick();
+    timer = setInterval(tick, 1000);
+  })();
+
+  // One-tap copy for the address and gift details (Clipboard API with a legacy fallback)
+  (function(){
+    function legacyCopy(text){
+      try{
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly','');
+        ta.style.position = 'fixed';
+        ta.style.top = '-1000px';
+        document.body.appendChild(ta);
+        ta.select();
+        var ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+        return ok;
+      }catch(err){ return false; }
+    }
+    function feedback(btn, ok, msgEl){
+      var original = btn.getAttribute('data-label') || btn.textContent;
+      btn.setAttribute('data-label', original);
+      if(ok){
+        btn.textContent = 'Copied ✓';
+        btn.classList.add('copied');
+        if(msgEl){ msgEl.textContent = 'Copied to clipboard.'; msgEl.hidden = false; }
+        setTimeout(function(){
+          btn.textContent = original;
+          btn.classList.remove('copied');
+          if(msgEl) msgEl.hidden = true;
+        }, 2400);
+      } else if(msgEl){
+        msgEl.textContent = 'Could not copy automatically — please select the text and copy it.';
+        msgEl.hidden = false;
+      }
+    }
+    document.addEventListener('click', function(e){
+      var btn = e.target.closest ? e.target.closest('[data-copy]') : null;
+      if(!btn) return;
+      var text = btn.getAttribute('data-copy') || '';
+      var msgEl = btn.id === 'copyAddress' ? document.getElementById('copyAddressMsg') : null;
+      if(navigator.clipboard && window.isSecureContext){
+        navigator.clipboard.writeText(text).then(function(){
+          feedback(btn, true, msgEl);
+        }).catch(function(){
+          feedback(btn, legacyCopy(text), msgEl);
+        });
+      } else {
+        feedback(btn, legacyCopy(text), msgEl);
+      }
+    });
+  })();
+
+  // Gift details toggle
+  (function(){
+    var btn = document.getElementById('giftToggle');
+    var panel = document.getElementById('giftPanel');
+    if(!btn || !panel) return;
+    btn.addEventListener('click', function(){
+      var open = panel.hidden;
+      panel.hidden = !open;
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      btn.textContent = open ? 'Hide gift details' : 'Show gift details';
+    });
+  })();
+
+  // Demo RSVP form with validation — replace this handler with your form service (see README)
+  (function(){
+    var form = document.getElementById('rsvpForm');
+    if(!form) return;
+    var errorBox = document.getElementById('rsvpError');
+    var success = document.getElementById('rsvpSuccess');
+    var extra = document.getElementById('rsvpExtra');
+    var radios = form.querySelectorAll('input[name="attending"]');
+
+    function clearInvalid(){
+      Array.prototype.forEach.call(form.querySelectorAll('[aria-invalid]'), function(el){ el.removeAttribute('aria-invalid'); });
+    }
+    function fail(msg, field){
+      errorBox.textContent = msg;
+      errorBox.hidden = false;
+      success.hidden = true;
+      if(field){
+        field.setAttribute('aria-invalid','true');
+        if(typeof field.focus === 'function') field.focus();
+      }
+    }
+    function syncAttending(){
+      var picked = form.querySelector('input[name="attending"]:checked');
+      extra.hidden = !!(picked && picked.value === 'no');
+    }
+    Array.prototype.forEach.call(radios, function(r){ r.addEventListener('change', syncAttending); });
+    syncAttending();
+
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+      clearInvalid();
+      errorBox.hidden = true;
+
+      var nameEl = document.getElementById('rsvpName');
+      var emailEl = document.getElementById('rsvpEmail');
+      var guestsEl = document.getElementById('rsvpGuests');
+      var mealEl = document.getElementById('rsvpMeal');
+      var name = (nameEl.value || '').trim();
+      var email = (emailEl.value || '').trim();
+      var picked = form.querySelector('input[name="attending"]:checked');
+
+      if(name.length < 2){ return fail('Please tell us your name.', nameEl); }
+      if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){ return fail('Please enter a valid email address.', emailEl); }
+      if(!picked){ return fail('Please let us know whether you can make it.', document.getElementById('rsvpYes')); }
+
+      var okName = document.getElementById('rsvpOkName');
+      var okText = document.getElementById('rsvpOkText');
+
+      if(picked.value === 'yes'){
+        if(!guestsEl.value){ return fail('Please choose how many people are in your party.', guestsEl); }
+        if(!mealEl.value){ return fail('Please choose a menu preference.', mealEl); }
+        var note = (document.getElementById('rsvpNote').value || '').trim();
+        okName.textContent = "You're on the list, " + name + '!';
+        okText.textContent = 'Party of ' + guestsEl.value + ' · ' + mealEl.value + ' · Saturday, June 12, 2027 at 4:00 PM, Lindenwood Garden, Sonoma.'
+          + (note ? ' We noted: “' + note + '”.' : '')
+          + ' A confirmation will be sent to ' + email + '. — Demo message: connect the form to start receiving replies.';
+      } else {
+        okName.textContent = "We'll miss you, " + name + '.';
+        okText.textContent = "Thank you for letting us know — you'll be in our thoughts on June 12, 2027. — Demo message: connect the form to start receiving replies.";
+      }
+      success.hidden = false;
+      errorBox.hidden = true;
+      success.scrollIntoView({behavior:'smooth', block:'nearest'});
+    });
+  })();
+</script>
+</body>
+</html>
